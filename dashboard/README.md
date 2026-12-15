@@ -6,10 +6,7 @@
 
 ## Run locally
 
-From the `dashboard` folder, run these commands in R. Install the packages once.
-
 ```r
-install.packages(c("shiny", "bslib", "bsicons", "jsonlite", "curl", "svglite"))
 shiny::runApp("OSHA_dashboard.R")
 ```
 
