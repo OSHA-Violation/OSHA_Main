@@ -1,0 +1,1015 @@
+{
+  "schema_version": 1,
+  "imported_at": "2026-12-15T21:53:44.335310+00:00",
+  "precision_note": "Values and p-values retain the rounding in saved notebook output.",
+  "sources": {
+    "regression_full": {
+      "filename": "ProgressReport1Statistical_Modeling.ipynb",
+      "title": "Firm characteristics \u00b7 original panel",
+      "input_label": "Original firm-year panel",
+      "kind": "regression",
+      "sha256": "c4fd10715fea1a7fe1b1d6e3c9173086520a97a503983110cf79e7e532b3c7fb",
+      "observations": 13559,
+      "companies": 2072,
+      "converged": "Yes",
+      "optimizer_retry": false,
+      "outcome_mean": 0.5625058383614464,
+      "outcome_mean_source_cell": 13,
+      "outcome_median": 0.0,
+      "coefficients": [
+        {
+          "variable": "Intercept",
+          "coefficient": 0.148,
+          "coefficient_printed": "0.148",
+          "standard_error": 0.338,
+          "z": 0.437,
+          "p_printed": "0.662",
+          "lower": -0.514,
+          "upper": 0.81,
+          "source_cell": 16
+        },
+        {
+          "variable": "log_pay_ratio",
+          "coefficient": -0.097,
+          "coefficient_printed": "-0.097",
+          "standard_error": 0.022,
+          "z": -4.342,
+          "p_printed": "0.000",
+          "lower": -0.141,
+          "upper": -0.053,
+          "source_cell": 16
+        },
+        {
+          "variable": "emp",
+          "coefficient": -0.0,
+          "coefficient_printed": "-0.000",
+          "standard_error": 0.0,
+          "z": -1.172,
+          "p_printed": "0.241",
+          "lower": -0.001,
+          "upper": 0.0,
+          "source_cell": 16
+        },
+        {
+          "variable": "roa",
+          "coefficient": 0.418,
+          "coefficient_printed": "0.418",
+          "standard_error": 0.214,
+          "z": 1.95,
+          "p_printed": "0.051",
+          "lower": -0.002,
+          "upper": 0.838,
+          "source_cell": 16
+        },
+        {
+          "variable": "board_independent_share",
+          "coefficient": 0.537,
+          "coefficient_printed": "0.537",
+          "standard_error": 0.388,
+          "z": 1.385,
+          "p_printed": "0.166",
+          "lower": -0.223,
+          "upper": 1.297,
+          "source_cell": 16
+        },
+        {
+          "variable": "leverage",
+          "coefficient": 0.298,
+          "coefficient_printed": "0.298",
+          "standard_error": 0.106,
+          "z": 2.811,
+          "p_printed": "0.005",
+          "lower": 0.09,
+          "upper": 0.507,
+          "source_cell": 16
+        }
+      ],
+      "correlations": [
+        {
+          "variable": "board_independent_share",
+          "correlation": 0.001906,
+          "source_cell": 10
+        },
+        {
+          "variable": "leverage",
+          "correlation": -0.003996,
+          "source_cell": 10
+        },
+        {
+          "variable": "emp",
+          "correlation": -0.011421,
+          "source_cell": 10
+        },
+        {
+          "variable": "roa",
+          "correlation": -0.01199,
+          "source_cell": 10
+        },
+        {
+          "variable": "log_pay_ratio",
+          "correlation": -0.041186,
+          "source_cell": 10
+        }
+      ],
+      "missingness": [
+        {
+          "variable": "violations_per_1k_emp",
+          "missing": 1421,
+          "rows": 34394,
+          "source_cell": 6
+        },
+        {
+          "variable": "log_pay_ratio",
+          "missing": 20133,
+          "rows": 34394,
+          "source_cell": 6
+        },
+        {
+          "variable": "emp",
+          "missing": 1124,
+          "rows": 34394,
+          "source_cell": 6
+        },
+        {
+          "variable": "roa",
+          "missing": 300,
+          "rows": 34394,
+          "source_cell": 6
+        },
+        {
+          "variable": "board_independent_share",
+          "missing": 4310,
+          "rows": 34394,
+          "source_cell": 6
+        },
+        {
+          "variable": "leverage",
+          "missing": 272,
+          "rows": 34394,
+          "source_cell": 6
+        }
+      ],
+      "figures": [
+        {
+          "filename": "regression_full_cell_8_1.png",
+          "title": "Correlation heatmap \u00b7 mean-filled inputs",
+          "source_cell": 8
+        },
+        {
+          "filename": "regression_full_cell_12_1.png",
+          "title": "Correlation heatmap \u00b7 complete cases",
+          "source_cell": 12
+        },
+        {
+          "filename": "regression_full_cell_17_1.png",
+          "title": "Correlation heatmap \u00b7 complete cases with p-values",
+          "source_cell": 17
+        },
+        {
+          "filename": "regression_full_cell_18_1.png",
+          "title": "Regression coefficients \u00b7 original figure",
+          "source_cell": 18
+        }
+      ],
+      "input_filename": "firm_year_panel_11_9.csv"
+    },
+    "regression_high": {
+      "filename": "High_Confidence_Only_ProgressReport1Statistical_Modeling.ipynb",
+      "title": "Firm characteristics \u00b7 high-confidence panel",
+      "input_label": "High-confidence firm-year panel",
+      "kind": "regression",
+      "sha256": "4d1ad1e5b13761d172fa0b11d6cd2cf7b76faecf434cbcef03a6a9aa862d04ff",
+      "observations": 13559,
+      "companies": 2072,
+      "converged": "Yes",
+      "optimizer_retry": true,
+      "outcome_mean": 0.285482183549349,
+      "outcome_mean_source_cell": 13,
+      "outcome_median": 0.0,
+      "coefficients": [
+        {
+          "variable": "Intercept",
+          "coefficient": 0.439,
+          "coefficient_printed": "0.439",
+          "standard_error": 0.247,
+          "z": 1.78,
+          "p_printed": "0.075",
+          "lower": -0.044,
+          "upper": 0.922,
+          "source_cell": 16
+        },
+        {
+          "variable": "log_pay_ratio",
+          "coefficient": -0.04,
+          "coefficient_printed": "-0.040",
+          "standard_error": 0.016,
+          "z": -2.484,
+          "p_printed": "0.013",
+          "lower": -0.072,
+          "upper": -0.009,
+          "source_cell": 16
+        },
+        {
+          "variable": "emp",
+          "coefficient": -0.0,
+          "coefficient_printed": "-0.000",
+          "standard_error": 0.0,
+          "z": -1.063,
+          "p_printed": "0.288",
+          "lower": -0.001,
+          "upper": 0.0,
+          "source_cell": 16
+        },
+        {
+          "variable": "roa",
+          "coefficient": 0.218,
+          "coefficient_printed": "0.218",
+          "standard_error": 0.153,
+          "z": 1.43,
+          "p_printed": "0.153",
+          "lower": -0.081,
+          "upper": 0.517,
+          "source_cell": 16
+        },
+        {
+          "variable": "board_independent_share",
+          "coefficient": -0.139,
+          "coefficient_printed": "-0.139",
+          "standard_error": 0.283,
+          "z": -0.493,
+          "p_printed": "0.622",
+          "lower": -0.694,
+          "upper": 0.415,
+          "source_cell": 16
+        },
+        {
+          "variable": "leverage",
+          "coefficient": 0.129,
+          "coefficient_printed": "0.129",
+          "standard_error": 0.078,
+          "z": 1.65,
+          "p_printed": "0.099",
+          "lower": -0.024,
+          "upper": 0.283,
+          "source_cell": 16
+        }
+      ],
+      "correlations": [
+        {
+          "variable": "board_independent_share",
+          "correlation": 0.002165,
+          "source_cell": 10
+        },
+        {
+          "variable": "leverage",
+          "correlation": 0.000874,
+          "source_cell": 10
+        },
+        {
+          "variable": "emp",
+          "correlation": -0.010894,
+          "source_cell": 10
+        },
+        {
+          "variable": "roa",
+          "correlation": -0.02213,
+          "source_cell": 10
+        },
+        {
+          "variable": "log_pay_ratio",
+          "correlation": -0.028623,
+          "source_cell": 10
+        }
+      ],
+      "missingness": [
+        {
+          "variable": "violations_per_1k_emp",
+          "missing": 1421,
+          "rows": 34394,
+          "source_cell": 6
+        },
+        {
+          "variable": "log_pay_ratio",
+          "missing": 20133,
+          "rows": 34394,
+          "source_cell": 6
+        },
+        {
+          "variable": "emp",
+          "missing": 1124,
+          "rows": 34394,
+          "source_cell": 6
+        },
+        {
+          "variable": "roa",
+          "missing": 300,
+          "rows": 34394,
+          "source_cell": 6
+        },
+        {
+          "variable": "board_independent_share",
+          "missing": 4310,
+          "rows": 34394,
+          "source_cell": 6
+        },
+        {
+          "variable": "leverage",
+          "missing": 272,
+          "rows": 34394,
+          "source_cell": 6
+        }
+      ],
+      "figures": [
+        {
+          "filename": "regression_high_cell_8_1.png",
+          "title": "Correlation heatmap \u00b7 mean-filled inputs",
+          "source_cell": 8
+        },
+        {
+          "filename": "regression_high_cell_12_1.png",
+          "title": "Correlation heatmap \u00b7 complete cases",
+          "source_cell": 12
+        },
+        {
+          "filename": "regression_high_cell_17_1.png",
+          "title": "Correlation heatmap \u00b7 complete cases with p-values",
+          "source_cell": 17
+        },
+        {
+          "filename": "regression_high_cell_18_1.png",
+          "title": "Regression coefficients \u00b7 original figure",
+          "source_cell": 18
+        }
+      ],
+      "input_filename": "firm_year_panel_high_confidence.csv"
+    },
+    "pe_all": {
+      "filename": "Copy_of_Progress_Report_2.ipynb",
+      "title": "Private equity \u00b7 all company-years",
+      "input_label": "High-confidence firm-year panel",
+      "kind": "private_equity",
+      "sha256": "65868f02ceb81a59d5c42bb8c6d2cbd2870121ceb66a79c379983603b5d2de88",
+      "rows": 34394,
+      "pe_observed_rows": 21863,
+      "excluded_companies": 1352,
+      "missingness": [
+        {
+          "variable": "pe_ever",
+          "missing": 12531,
+          "rows": 34394,
+          "source_cell": 8
+        },
+        {
+          "variable": "pe_current",
+          "missing": 12531,
+          "rows": 34394,
+          "source_cell": 8
+        },
+        {
+          "variable": "n_injured_workers",
+          "missing": 0,
+          "rows": 34394,
+          "source_cell": 8
+        },
+        {
+          "variable": "n_fatalities",
+          "missing": 0,
+          "rows": 34394,
+          "source_cell": 8
+        },
+        {
+          "variable": "n_violations",
+          "missing": 0,
+          "rows": 34394,
+          "source_cell": 8
+        },
+        {
+          "variable": "initial_penalty",
+          "missing": 0,
+          "rows": 34394,
+          "source_cell": 8
+        },
+        {
+          "variable": "current_penalty",
+          "missing": 0,
+          "rows": 34394,
+          "source_cell": 8
+        }
+      ],
+      "tests": [
+        {
+          "group": "pe_ever",
+          "variable": "n_injured_workers",
+          "non_pe_mean": 0.21,
+          "pe_mean": 0.17,
+          "t": 3.38,
+          "welch_printed": "0.0007",
+          "mann_printed": "0.0007",
+          "source_cell": 11,
+          "cohens_d": 0.045,
+          "d_source_cell": 12
+        },
+        {
+          "group": "pe_ever",
+          "variable": "n_fatalities",
+          "non_pe_mean": 0.06,
+          "pe_mean": 0.05,
+          "t": 1.98,
+          "welch_printed": "0.0482",
+          "mann_printed": "0.3411",
+          "source_cell": 11,
+          "cohens_d": 0.0245,
+          "d_source_cell": 12
+        },
+        {
+          "group": "pe_ever",
+          "variable": "n_violations",
+          "non_pe_mean": 1.99,
+          "pe_mean": 1.88,
+          "t": 1.0,
+          "welch_printed": "0.3168",
+          "mann_printed": "0.0383",
+          "source_cell": 11,
+          "cohens_d": 0.0163,
+          "d_source_cell": 12
+        },
+        {
+          "group": "pe_ever",
+          "variable": "initial_penalty",
+          "non_pe_mean": 9268.14,
+          "pe_mean": 15579.81,
+          "t": -1.94,
+          "welch_printed": "0.052",
+          "mann_printed": "0.0247",
+          "source_cell": 11,
+          "cohens_d": -0.0559,
+          "d_source_cell": 12
+        },
+        {
+          "group": "pe_ever",
+          "variable": "current_penalty",
+          "non_pe_mean": 6426.2,
+          "pe_mean": 10815.54,
+          "t": -1.8,
+          "welch_printed": "0.0723",
+          "mann_printed": "0.0176",
+          "source_cell": 11,
+          "cohens_d": -0.0516,
+          "d_source_cell": 12
+        },
+        {
+          "group": "pe_current",
+          "variable": "n_injured_workers",
+          "non_pe_mean": 0.21,
+          "pe_mean": 0.11,
+          "t": 7.01,
+          "welch_printed": "0.0",
+          "mann_printed": "0.0",
+          "source_cell": 11,
+          "cohens_d": 0.0959,
+          "d_source_cell": 12
+        },
+        {
+          "group": "pe_current",
+          "variable": "n_fatalities",
+          "non_pe_mean": 0.06,
+          "pe_mean": 0.04,
+          "t": 3.88,
+          "welch_printed": "0.0001",
+          "mann_printed": "0.0132",
+          "source_cell": 11,
+          "cohens_d": 0.0547,
+          "d_source_cell": 12
+        },
+        {
+          "group": "pe_current",
+          "variable": "n_violations",
+          "non_pe_mean": 2.04,
+          "pe_mean": 1.26,
+          "t": 7.34,
+          "welch_printed": "0.0",
+          "mann_printed": "0.0",
+          "source_cell": 11,
+          "cohens_d": 0.1168,
+          "d_source_cell": 12
+        },
+        {
+          "group": "pe_current",
+          "variable": "initial_penalty",
+          "non_pe_mean": 11194.07,
+          "pe_mean": 5649.82,
+          "t": 5.52,
+          "welch_printed": "0.0",
+          "mann_printed": "0.0",
+          "source_cell": 11,
+          "cohens_d": 0.0491,
+          "d_source_cell": 12
+        },
+        {
+          "group": "pe_current",
+          "variable": "current_penalty",
+          "non_pe_mean": 7776.97,
+          "pe_mean": 3799.3,
+          "t": 5.44,
+          "welch_printed": "0.0",
+          "mann_printed": "0.0",
+          "source_cell": 11,
+          "cohens_d": 0.0467,
+          "d_source_cell": 12
+        }
+      ],
+      "firm_tests": [
+        {
+          "variable": "n_injured_workers",
+          "non_pe_mean": 0.2,
+          "pe_mean": 0.16,
+          "welch_printed": "0.1477",
+          "mann_printed": "0.1994",
+          "source_cell": 15
+        },
+        {
+          "variable": "n_fatalities",
+          "non_pe_mean": 0.06,
+          "pe_mean": 0.05,
+          "welch_printed": "0.3322",
+          "mann_printed": "0.778",
+          "source_cell": 15
+        },
+        {
+          "variable": "n_violations",
+          "non_pe_mean": 1.86,
+          "pe_mean": 1.73,
+          "welch_printed": "0.6689",
+          "mann_printed": "0.2241",
+          "source_cell": 15
+        },
+        {
+          "variable": "initial_penalty",
+          "non_pe_mean": 8647.85,
+          "pe_mean": 14180.44,
+          "welch_printed": "0.3072",
+          "mann_printed": "0.2609",
+          "source_cell": 15
+        },
+        {
+          "variable": "current_penalty",
+          "non_pe_mean": 5994.71,
+          "pe_mean": 9818.58,
+          "welch_printed": "0.3191",
+          "mann_printed": "0.2548",
+          "source_cell": 15
+        }
+      ],
+      "firm_count": 1496,
+      "firm_non_pe": 1150,
+      "firm_pe": 346,
+      "firm_counts_source_cell": 15,
+      "sector_summary": [
+        {
+          "sector": "45",
+          "observed_rows": 2782,
+          "pe_history_rows": 787,
+          "pe_current_rows": 319,
+          "pe_history_percent": 28.3,
+          "source_cell": 5
+        },
+        {
+          "sector": "25",
+          "observed_rows": 2777,
+          "pe_history_rows": 780,
+          "pe_current_rows": 261,
+          "pe_history_percent": 28.1,
+          "source_cell": 5
+        },
+        {
+          "sector": "40",
+          "observed_rows": 3889,
+          "pe_history_rows": 729,
+          "pe_current_rows": 291,
+          "pe_history_percent": 18.7,
+          "source_cell": 5
+        },
+        {
+          "sector": "20",
+          "observed_rows": 3852,
+          "pe_history_rows": 666,
+          "pe_current_rows": 238,
+          "pe_history_percent": 17.3,
+          "source_cell": 5
+        },
+        {
+          "sector": "35",
+          "observed_rows": 2317,
+          "pe_history_rows": 660,
+          "pe_current_rows": 335,
+          "pe_history_percent": 28.5,
+          "source_cell": 5
+        },
+        {
+          "sector": "10",
+          "observed_rows": 1037,
+          "pe_history_rows": 409,
+          "pe_current_rows": 277,
+          "pe_history_percent": 39.4,
+          "source_cell": 5
+        },
+        {
+          "sector": "60",
+          "observed_rows": 1433,
+          "pe_history_rows": 257,
+          "pe_current_rows": 145,
+          "pe_history_percent": 17.9,
+          "source_cell": 5
+        },
+        {
+          "sector": "50",
+          "observed_rows": 615,
+          "pe_history_rows": 181,
+          "pe_current_rows": 67,
+          "pe_history_percent": 29.4,
+          "source_cell": 5
+        },
+        {
+          "sector": "30",
+          "observed_rows": 1125,
+          "pe_history_rows": 181,
+          "pe_current_rows": 70,
+          "pe_history_percent": 16.1,
+          "source_cell": 5
+        },
+        {
+          "sector": "15",
+          "observed_rows": 1116,
+          "pe_history_rows": 157,
+          "pe_current_rows": 11,
+          "pe_history_percent": 14.1,
+          "source_cell": 5
+        },
+        {
+          "sector": "55",
+          "observed_rows": 920,
+          "pe_history_rows": 67,
+          "pe_current_rows": 32,
+          "pe_history_percent": 7.3,
+          "source_cell": 5
+        }
+      ],
+      "figures": [
+        {
+          "filename": "pe_all_cell_14_1.png",
+          "title": "Distribution \u00b7 mean and median annotated",
+          "source_cell": 14,
+          "group": "pe_current",
+          "variable": "n_violations"
+        },
+        {
+          "filename": "pe_all_cell_14_2.png",
+          "title": "Distribution \u00b7 mean and median annotated",
+          "source_cell": 14,
+          "group": "pe_current",
+          "variable": "current_penalty"
+        },
+        {
+          "filename": "pe_all_cell_14_3.png",
+          "title": "Distribution \u00b7 mean and median annotated",
+          "source_cell": 14,
+          "group": "pe_ever",
+          "variable": "n_violations"
+        },
+        {
+          "filename": "pe_all_cell_14_4.png",
+          "title": "Distribution \u00b7 mean and median annotated",
+          "source_cell": 14,
+          "group": "pe_ever",
+          "variable": "current_penalty"
+        }
+      ],
+      "input_filename": "firm_year_panel_high_confidence.csv",
+      "group_counts": [
+        {
+          "group": "pe_ever",
+          "flag": 0,
+          "rows": 16989,
+          "companies": 1150
+        },
+        {
+          "group": "pe_ever",
+          "flag": 1,
+          "rows": 4874,
+          "companies": 346
+        },
+        {
+          "group": "pe_current",
+          "flag": 0,
+          "rows": 19817,
+          "companies": 1340
+        },
+        {
+          "group": "pe_current",
+          "flag": 1,
+          "rows": 2046,
+          "companies": 156
+        }
+      ]
+    },
+    "pe_cited": {
+      "filename": "Has_Violations_Split_Progress_Report_2.ipynb",
+      "title": "Private equity \u00b7 company-years with citations",
+      "input_label": "High-confidence panel restricted to positive citation counts",
+      "kind": "private_equity",
+      "sha256": "91bab02845b94ca09bb6b4c2c6e8b256b7a29db5e29631b65204023f2cd8eb72",
+      "rows": 7892,
+      "pe_observed_rows": 5702,
+      "excluded_companies": 605,
+      "missingness": [
+        {
+          "variable": "pe_ever",
+          "missing": 2190,
+          "rows": 7892,
+          "source_cell": 6
+        },
+        {
+          "variable": "pe_current",
+          "missing": 2190,
+          "rows": 7892,
+          "source_cell": 6
+        },
+        {
+          "variable": "n_injured_workers",
+          "missing": 0,
+          "rows": 7892,
+          "source_cell": 6
+        },
+        {
+          "variable": "n_fatalities",
+          "missing": 0,
+          "rows": 7892,
+          "source_cell": 6
+        },
+        {
+          "variable": "n_violations",
+          "missing": 0,
+          "rows": 7892,
+          "source_cell": 6
+        },
+        {
+          "variable": "initial_penalty",
+          "missing": 0,
+          "rows": 7892,
+          "source_cell": 6
+        },
+        {
+          "variable": "current_penalty",
+          "missing": 0,
+          "rows": 7892,
+          "source_cell": 6
+        }
+      ],
+      "tests": [
+        {
+          "group": "pe_ever",
+          "variable": "n_injured_workers",
+          "non_pe_mean": 0.74,
+          "pe_mean": 0.62,
+          "t": 2.34,
+          "welch_printed": "0.0193",
+          "mann_printed": "0.0355",
+          "source_cell": 9,
+          "cohens_d": 0.0623,
+          "d_source_cell": 10
+        },
+        {
+          "group": "pe_ever",
+          "variable": "n_fatalities",
+          "non_pe_mean": 0.21,
+          "pe_mean": 0.18,
+          "t": 1.52,
+          "welch_printed": "0.1286",
+          "mann_printed": "0.5571",
+          "source_cell": 9,
+          "cohens_d": 0.037,
+          "d_source_cell": 10
+        },
+        {
+          "group": "pe_ever",
+          "variable": "n_violations",
+          "non_pe_mean": 7.53,
+          "pe_mean": 7.6,
+          "t": -0.2,
+          "welch_printed": "0.8398",
+          "mann_printed": "0.1114",
+          "source_cell": 9,
+          "cohens_d": -0.0067,
+          "d_source_cell": 10
+        },
+        {
+          "group": "pe_ever",
+          "variable": "initial_penalty",
+          "non_pe_mean": 35029.23,
+          "pe_mean": 62913.0,
+          "t": -2.14,
+          "welch_printed": "0.0322",
+          "mann_printed": "0.9835",
+          "source_cell": 9,
+          "cohens_d": -0.1279,
+          "d_source_cell": 10
+        },
+        {
+          "group": "pe_ever",
+          "variable": "current_penalty",
+          "non_pe_mean": 24288.02,
+          "pe_mean": 43674.34,
+          "t": -1.98,
+          "welch_printed": "0.048",
+          "mann_printed": "0.749",
+          "source_cell": 9,
+          "cohens_d": -0.1177,
+          "d_source_cell": 10
+        },
+        {
+          "group": "pe_current",
+          "variable": "n_injured_workers",
+          "non_pe_mean": 0.72,
+          "pe_mean": 0.52,
+          "t": 3.3,
+          "welch_printed": "0.001",
+          "mann_printed": "0.0615",
+          "source_cell": 9,
+          "cohens_d": 0.1081,
+          "d_source_cell": 10
+        },
+        {
+          "group": "pe_current",
+          "variable": "n_fatalities",
+          "non_pe_mean": 0.21,
+          "pe_mean": 0.16,
+          "t": 1.64,
+          "welch_printed": "0.1011",
+          "mann_printed": "0.6057",
+          "source_cell": 9,
+          "cohens_d": 0.0548,
+          "d_source_cell": 10
+        },
+        {
+          "group": "pe_current",
+          "variable": "n_violations",
+          "non_pe_mean": 7.61,
+          "pe_mean": 6.62,
+          "t": 2.35,
+          "welch_printed": "0.0191",
+          "mann_printed": "0.5465",
+          "source_cell": 9,
+          "cohens_d": 0.0878,
+          "d_source_cell": 10
+        },
+        {
+          "group": "pe_current",
+          "variable": "initial_penalty",
+          "non_pe_mean": 41760.7,
+          "pe_mean": 29639.81,
+          "t": 3.02,
+          "welch_printed": "0.0025",
+          "mann_printed": "0.3117",
+          "source_cell": 9,
+          "cohens_d": 0.0555,
+          "d_source_cell": 10
+        },
+        {
+          "group": "pe_current",
+          "variable": "current_penalty",
+          "non_pe_mean": 29012.84,
+          "pe_mean": 19931.72,
+          "t": 3.15,
+          "welch_printed": "0.0017",
+          "mann_printed": "0.5147",
+          "source_cell": 9,
+          "cohens_d": 0.0551,
+          "d_source_cell": 10
+        }
+      ],
+      "firm_tests": [
+        {
+          "variable": "n_injured_workers",
+          "non_pe_mean": 0.44,
+          "pe_mean": 0.43,
+          "welch_printed": "0.844",
+          "mann_printed": "0.4278",
+          "source_cell": 13
+        },
+        {
+          "variable": "n_fatalities",
+          "non_pe_mean": 0.13,
+          "pe_mean": 0.12,
+          "welch_printed": "0.4365",
+          "mann_printed": "0.9476",
+          "source_cell": 13
+        },
+        {
+          "variable": "n_violations",
+          "non_pe_mean": 5.34,
+          "pe_mean": 5.17,
+          "welch_printed": "0.719",
+          "mann_printed": "0.3577",
+          "source_cell": 13
+        },
+        {
+          "variable": "initial_penalty",
+          "non_pe_mean": 23039.13,
+          "pe_mean": 32823.14,
+          "welch_printed": "0.3043",
+          "mann_printed": "0.3751",
+          "source_cell": 13
+        },
+        {
+          "variable": "current_penalty",
+          "non_pe_mean": 15927.15,
+          "pe_mean": 22763.95,
+          "welch_printed": "0.3112",
+          "mann_printed": "0.3613",
+          "source_cell": 13
+        }
+      ],
+      "firm_count": 873,
+      "firm_non_pe": 678,
+      "firm_pe": 195,
+      "firm_counts_source_cell": 13,
+      "figures": [
+        {
+          "filename": "pe_cited_cell_12_1.png",
+          "title": "Distribution \u00b7 mean and median annotated",
+          "source_cell": 12,
+          "group": "pe_current",
+          "variable": "n_violations"
+        },
+        {
+          "filename": "pe_cited_cell_12_2.png",
+          "title": "Distribution \u00b7 mean and median annotated",
+          "source_cell": 12,
+          "group": "pe_current",
+          "variable": "current_penalty"
+        },
+        {
+          "filename": "pe_cited_cell_12_3.png",
+          "title": "Distribution \u00b7 mean and median annotated",
+          "source_cell": 12,
+          "group": "pe_ever",
+          "variable": "n_violations"
+        },
+        {
+          "filename": "pe_cited_cell_12_4.png",
+          "title": "Distribution \u00b7 mean and median annotated",
+          "source_cell": 12,
+          "group": "pe_ever",
+          "variable": "current_penalty"
+        }
+      ],
+      "input_filename": "firm_year_panel_high_confidence.csv",
+      "group_counts": [
+        {
+          "group": "pe_ever",
+          "flag": 0,
+          "rows": 4495,
+          "companies": 678
+        },
+        {
+          "group": "pe_ever",
+          "flag": 1,
+          "rows": 1207,
+          "companies": 195
+        },
+        {
+          "group": "pe_current",
+          "flag": 0,
+          "rows": 5312,
+          "companies": 794
+        },
+        {
+          "group": "pe_current",
+          "flag": 1,
+          "rows": 390,
+          "companies": 79
+        }
+      ]
+    }
+  },
+  "data_verification": [
+    {
+      "filename": "firm_year_panel_11_9.csv",
+      "sha256": "fcc1e559a76f6be859fb623359073ad23c47a30e4fdf348de306a55f3d36e260",
+      "rows": 34394,
+      "companies": 2848,
+      "first_year": 2010,
+      "last_year": 2025,
+      "checks": "Unique company-year keys, model sample size, missingness, outcome mean, and available PE group means"
+    },
+    {
+      "filename": "firm_year_panel_high_confidence.csv",
+      "sha256": "28732b76d29b398e7fe9e1f53973595d252d5354307142f842587cd119eb682c",
+      "rows": 34394,
+      "companies": 2848,
+      "first_year": 2010,
+      "last_year": 2025,
+      "checks": "Unique company-year keys, model sample size, missingness, outcome mean, and available PE group means"
+    }
+  ]
+}
