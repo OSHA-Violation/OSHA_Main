@@ -1,0 +1,16 @@
+.DS_Store
+.Rhistory
+.RData
+.Renviron
+.Rproj.user/
+.env
+.venv/
+.ipynb_checkpoints/
+__pycache__/
+rsconnect/
+WRDS/
+firm_year_panel*.csv
+outputs/dashboard/statistical_results/data/
+Matched_to_company_data/*.csv
+!Matched_to_company_data/osha_inspections_matched.csv
+!Matched_to_company_data/osha_violations_matched.csv
