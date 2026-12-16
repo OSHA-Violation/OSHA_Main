@@ -150,15 +150,63 @@ def build_reference():
     sub = pd.read_csv(WRDS / "subsidiaries.csv", dtype=str)
     sub = sub[sub["country_code"].fillna("US") == "US"].copy()
     sub["key"] = clean(sub["subsidiary_clean"])
-    sub = sub[(sub["key"].str.len() >= 5) & ~sub["key"].isin(parent.index) & ~sub["key"].isin(GENERIC)]
-    sub["first"] = pd.to_numeric(sub["first_year_listed"], errors="coerce")
-    sub["last"] = pd.to_numeric(sub["last_year_listed"], errors="coerce")
-    sub = (sub.groupby(["key", "gvkey"])
-              .agg(first=("first", "min"), last=("last", "max"), ref_name=("subsidiary_clean", "first"))
-              .reset_index())
-    sub.loc[sub["last"] >= 2023, "last"] = 9999      # still listed when the data ends
+
+    # Exhibit 21 numbering sometimes leaks into the subsidiary name, so the same
+    # subsidiary appears twice under one parent with its listing history split in
+    # two: CMS Energy lists "Consumers Energy Co" for 1997-2001 and
+    # "02 Consumers Energy Co" for 2022-2024, leaving a 2002-2021 hole. Every
+    # Consumers Energy inspection then fails the year-window test and caps at
+    # medium even though the match is right.
+    #
+    # Folding is deliberately conservative: a leading ordinal is stripped ONLY
+    # when the stripped key is already a subsidiary of the SAME firm. That
+    # cannot invent a subsidiary, and it leaves alone the 3,000-odd genuine
+    # numeric company names ("2409772 Ontario Inc", "148548 Canada Inc").
+    # Measured effect: 652 reference rows across 37 firms fold, and exactly 96
+    # inspections change tier -- all of them CMS Energy's.
+    # SCOPE: the fold is applied to INSPECTION matching only, and `sub_raw`
+    # below keeps the unfolded reference for the wage-and-hour pass. Folding
+    # widens listing windows, and a wider window can turn a previously
+    # ambiguous name into a match: on the wage side it produced 3 new medium
+    # matches on the weak key "ENTERTAINMENT" (Live Nation). New medium matches
+    # would change the high+medium aggregation, and that build exists only to
+    # reproduce the team's 20 October CSV, so it has to stay bit-identical.
+    # Scoping the fix to inspections gives CMS Energy its 96 promotions while
+    # leaving the wage matching untouched.
+    ordinal = sub["key"].str.match(r"^\d{1,3}\s")
+    stripped = sub["key"].str.replace(r"^\d{1,3}\s+", "", regex=True)
+    own = set(zip(sub.loc[~ordinal, "gvkey"], sub.loc[~ordinal, "key"]))
+    fold = ordinal & [(g, k) in own for g, k in zip(sub["gvkey"], stripped)]
+    if fold.any():
+        print(f"   folded {int(fold.sum()):,} ordinal-prefixed subsidiary rows into "
+              f"their twin ({sub.loc[fold, 'gvkey'].nunique()} firms), inspections only")
+
+    def shape(frame):
+        f = frame[(frame["key"].str.len() >= 5) & ~frame["key"].isin(parent.index)
+                  & ~frame["key"].isin(GENERIC)].copy()
+        # ref_name is only a display label, but after folding the groupby's
+        # "first" could pick the ordinal-prefixed spelling and show the artifact
+        # back to the reader ("02 Consumers Energy Co"). Sort the clean spelling
+        # first so the label stays readable.
+        # Sort on the ordinal flag ONLY, with a stable kind, so within a key the
+        # original row order is preserved. Sorting on the name as well changed
+        # the label for 3,723 keys that have nothing to do with the fold.
+        f["_ord"] = f["subsidiary_clean"].fillna("").str.match(r"^\d{1,3}\s").astype(int)
+        f = f.sort_values("_ord", kind="mergesort")
+        f["first"] = pd.to_numeric(f["first_year_listed"], errors="coerce")
+        f["last"] = pd.to_numeric(f["last_year_listed"], errors="coerce")
+        f = (f.groupby(["key", "gvkey"])
+              .agg(first=("first", "min"), last=("last", "max"),
+                   ref_name=("subsidiary_clean", "first")).reset_index())
+        f.loc[f["last"] >= 2023, "last"] = 9999      # still listed when the data ends
+        return f.drop(columns=[c for c in ("_ord",) if c in f.columns])
+
+    sub_raw = shape(sub)                     # unfolded: wage and hour
+    folded = sub.copy()
+    folded.loc[fold, "key"] = stripped[fold]
+    sub = shape(folded)                      # folded: inspections
     firm = comp.set_index("gvkey")[["conm", "naics"]]
-    return parent, sub, firm
+    return parent, sub, sub_raw, firm
 
 
 def prefix_lookup(keys, parent):
@@ -263,10 +311,13 @@ def match_names(df, name_col, year_col, naics_col, parent, sub, firm, trade_col=
 
 
 # ----------------------------------------------------------------------------
-def main():
+def main(out=None):
+    global OUT
+    if out is not None:
+        OUT = Path(out).resolve()
     t0 = time.time()
     OUT.mkdir(parents=True, exist_ok=True)
-    parent, sub, firm = build_reference()
+    parent, sub, sub_raw, firm = build_reference()
     print(f"reference names: {len(parent):,} parent names, {len(sub):,} subsidiary names")
 
     # ---- inspections -------------------------------------------------------
@@ -324,7 +375,10 @@ def main():
     # ---- wage and hour -----------------------------------------------------
     whd = pd.read_csv(OSHA / "whd_enforcement.csv", dtype=str)
     whd["case_year"] = whd["findings_end_date"].str.slice(0, 4)
-    wm = match_names(whd, "legal_name", "case_year", "naic_cd", parent, sub, firm, trade_col="trade_nm")
+    # sub_raw, not sub: the wage matching uses the unfolded reference (see the
+    # SCOPE note in build_reference)
+    wm = match_names(whd, "legal_name", "case_year", "naic_cd", parent, sub_raw, firm,
+                     trade_col="trade_nm")
     wm = wm[wm["gvkey"].notna()]
     wm.to_csv(OUT / "whd_cases_matched.csv", index=False)
     print(f"wage and hour: {len(whd):,} cases, matched {len(wm):,} to {wm['gvkey'].nunique():,} firms")
@@ -373,4 +427,11 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    import argparse
+
+    ap = argparse.ArgumentParser(description=__doc__,
+                                 formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--out", default=None,
+                    help="write the matched files here instead of data/matched "
+                         "(use this to diff a change before it replaces the real files)")
+    main(out=ap.parse_args().out)
